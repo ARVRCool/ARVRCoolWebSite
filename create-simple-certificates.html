@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>生成证书图片</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .instructions {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+        .certificate {
+            width: 800px;
+            height: 600px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 10px solid #4a5568;
+            padding: 40px;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            color: white;
+            text-align: center;
+        }
+        .certificate-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+            border-bottom: 3px solid white;
+            padding-bottom: 20px;
+        }
+        .student-name {
+            font-size: 42px;
+            font-weight: bold;
+            color: #ffd700;
+            margin: 30px 0;
+            text-decoration: underline;
+        }
+        .certificate-text {
+            font-size: 24px;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+        .seal {
+            font-size: 80px;
+            margin: 30px 0;
+        }
+        .footer {
+            position: absolute;
+            bottom: 40px;
+            width: calc(100% - 80px);
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+        }
+        button {
+            display: block;
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 20px auto;
+            cursor: pointer;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <div class="instructions">
+        <h2>证书图片生成说明</h2>
+        <p><strong>使用方法：</strong></p>
+        <ol>
+            <li>点击下面的按钮生成并下载证书图片</li>
+            <li>将下载的图片文件移动到 <code>images/certificates/</code> 目录下</li>
+            <li>确保文件名格式为：<code>证书编号.jpg</code>（如：ARVR2024001.jpg）</li>
+        </ol>
+        <p><strong>如果下载按钮不工作：</strong>可以右键点击证书图片，选择"图片另存为"保存图片。</p>
+    </div>
+
+    <div id="certificates"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        const certificates = [
+            { name: '张三', number: 'ARVR2024001', course: 'AR/VR开发基础课程', date: '2024年3月15日', score: '95分' },
+            { name: '李四', number: 'ARVR2024002', course: 'Unity VR开发进阶', date: '2024年4月20日', score: '88分' },
+            { name: '王五', number: 'ARVR2024003', course: 'AR应用开发实战', date: '2024年5月10日', score: '92分' },
+            { name: '赵六', number: 'ARVR2024004', course: 'VR游戏开发专业课程', date: '2024年6月5日', score: '96分' },
+            { name: '测试', number: 'ARVR2024999', course: 'AR/VR开发基础课程', date: '2024年12月1日', score: '98分' }
+        ];
+
+        certificates.forEach(cert => {
+            const container = document.createElement('div');
+            container.style.marginBottom = '60px';
+            
+            const certDiv = document.createElement('div');
+            certDiv.className = 'certificate';
+            certDiv.id = `cert-${cert.number}`;
+            certDiv.innerHTML = `
+                <div class="certificate-title">结业证书</div>
+                <div style="font-size: 24px; margin-bottom: 20px;">Certificate of Completion</div>
+                <div style="font-size: 28px; margin: 30px 0;">兹证明</div>
+                <div class="student-name">${cert.name}</div>
+                <div class="certificate-text">
+                    已完成 <strong>${cert.course}</strong> 的学习<br>
+                    证书编号：${cert.number}<br>
+                    成绩：${cert.score}<br>
+                    结业日期：${cert.date}
+                </div>
+                <div class="seal">🏆</div>
+                <div class="footer">
+                    <div>ARVRCool 编程训练营</div>
+                    <div>${cert.date}</div>
+                </div>
+            `;
+            
+            const button = document.createElement('button');
+            button.textContent = `下载 ${cert.name} 的证书 (${cert.number}.jpg)`;
+            button.onclick = () => downloadAsImage(certDiv, cert.number);
+            
+            container.appendChild(certDiv);
+            container.appendChild(button);
+            document.getElementById('certificates').appendChild(container);
+        });
+
+        function downloadAsImage(element, number) {
+            if (typeof html2canvas !== 'undefined') {
+                html2canvas(element, {
+                    backgroundColor: null,
+                    scale: 2,
+                    logging: false,
+                    useCORS: true
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `${number}.jpg`;
+                    link.href = canvas.toDataURL('image/jpeg', 0.9);
+                    link.click();
+                    alert(`证书图片已下载！\n请将文件移动到 images/certificates/ 目录下。`);
+                }).catch(err => {
+                    console.error('生成图片失败:', err);
+                    alert('生成图片失败，请右键点击证书图片手动保存。');
+                });
+            } else {
+                alert('请右键点击证书图片，选择"图片另存为"保存图片。\n文件名应为：' + number + '.jpg\n保存位置：images/certificates/');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>证书查询 - ARVRCool 编程训练营</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="container">
+                <div class="nav-brand">
+                    <img src="images/logo/logo.png" alt="ARVRCool Logo" class="logo" onerror="this.onerror=null; this.src='images/logo/logo.svg';">
+                    <span class="brand-text">ARVRCool 编程训练营</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="certificate.html" class="active">证书查询</a></li>
+                    <li><a href="index.html#kids">少儿启航班</a></li>
+                    <li><a href="index.html#career">职业加速班</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="certificate-section">
+            <div class="container">
+                <h2 class="section-title">证书查询</h2>
+                <p class="section-subtitle">请输入您的姓名和证书编号进行查询</p>
+                
+                <div class="search-form-container">
+                    <form id="certificateForm" class="search-form">
+                        <div class="form-group">
+                            <label for="studentName">学员姓名</label>
+                            <input 
+                                type="text" 
+                                id="studentName" 
+                                name="studentName" 
+                                placeholder="请输入您的姓名"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="certificateNumber">证书编号</label>
+                            <input 
+                                type="text" 
+                                id="certificateNumber" 
+                                name="certificateNumber" 
+                                placeholder="请输入证书编号"
+                                required
+                            >
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large">查询证书</button>
+                    </form>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>正在查询中...</p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="error-message hidden"></div>
+
+                <!-- Certificate Result -->
+                <div id="certificateResult" class="certificate-result hidden">
+                    <div class="certificate-card">
+                        <div class="certificate-header">
+                            <h3>学员信息</h3>
+                        </div>
+                        <div class="certificate-content">
+                            <div class="student-info">
+                                <div class="info-item">
+                                    <span class="info-label">姓名：</span>
+                                    <span id="resultName" class="info-value"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">证书编号：</span>
+                                    <span id="resultNumber" class="info-value"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">课程名称：</span>
+                                    <span id="resultCourse" class="info-value"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">考核日期：</span>
+                                    <span id="resultDate" class="info-value"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">证书等级：</span>
+                                    <span id="resultScore" class="info-value"></span>
+                                </div>
+                            </div>
+                            <div class="certificate-image-container">
+                                <h4>证书照片</h4>
+                                <div class="certificate-image-wrapper">
+                                    <img id="certificateImage" src="" alt="证书照片" class="certificate-image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ARVRCool 编程训练营</h3>
+                    <p class="footer-slogan">Keep Coding, Create Cool!</p>
+                    <p>从启蒙到职业，塑造未来创造者</p>
+                </div>
+                <div class="footer-section">
+                    <h3>公司信息</h3>
+                    <p><strong>公司名称：</strong>上海梦度科技有限公司</p>
+                    <p class="company-slogan">梦度科技，渡你抵达梦想彼岸</p>
+                    <p><strong>地址：</strong>上海市宝山区三门路561号1、8幢</p>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p><strong>邮箱：</strong><a href="mailto:19034943323@163.com">19034943323@163.com</a></p>
+                    <p><strong>电话：</strong><a href="tel:19034943323">19034943323</a></p>
+                    <p><strong>B站：</strong><a href="#" target="_blank">ARVRCool</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="certificate.html">证书查询</a></li>
+                        <li><a href="index.html#kids">少儿启航班</a></li>
+                        <li><a href="index.html#career">职业加速班</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 上海梦度科技有限公司. 保留所有权利.</p>
+                <p class="icp">
+                    <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">京ICP备12345678号-1</a>
+                    <span class="separator">|</span>
+                    <a href="#" target="_blank" rel="noopener noreferrer">京公网安备 11010802012345号</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="certificate.js"></script>
+</body>
+</html>
+
